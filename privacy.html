@@ -26,8 +26,8 @@
 <main class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 16 November 2026</p>
-  <p class="updated">Version 1.0</p>
+  <p class="updated">Last updated: 11 December 2026</p>
+  <p class="updated">Version 1.1</p>
 
   <section>
     <h2>1. Who is responsible</h2>
@@ -97,7 +97,7 @@
           <tr>
             <td>api.github.com</td>
             <td>Only when you open a release-notes card (Pro).</td>
-            <td>The owner and name of the dependency's public repository, to read its releases, up to two pages. A cache header is also sent.</td>
+            <td>The owner and name of the GitHub repository the dependency's registry links to, to read its releases, up to two pages. A cache header is also sent. For npm and Maven this includes packages from private registries, so the name of a private repository can reach GitHub. Private Python indexes and Cargo registries are never asked for a repository link.</td>
             <td>Your GitHub token, only if you saved one in Settings &gt; Tools &gt; Fresh Deps or set GITHUB_TOKEN. It is sent only to api.github.com, never to another host after a redirect. Without a token the request is anonymous.</td>
           </tr>
           <tr>
@@ -108,9 +108,9 @@
           </tr>
           <tr>
             <td>Private registries you configured (Pro only)</td>
-            <td>Any other host named in your own files.</td>
+            <td>Any other host named in your own files, or in the config of a project you marked as trusted.</td>
             <td>The package name, and for npm and Maven release notes the newest version.</td>
-            <td>The login your files hold for that host. Without a Pro licence these hosts are never contacted and no login is sent anywhere.</td>
+            <td>The login your files hold for that registry. A login stored under a name (a Maven server id, a Gradle repository name, a uv or Poetry index name, a Cargo registry name) goes to the address the project gives that name, so a trusted project decides where it goes. Without a Pro licence these hosts are never contacted and no login is sent anywhere.</td>
           </tr>
         </tbody>
       </table>
@@ -121,25 +121,25 @@
     <p>JetBrains: the plugin itself makes no request to JetBrains. Your IDE obtains and checks licences with JetBrains. The plugin only reads the licence stamp the IDE holds and checks its signature offline, against JetBrains' public certificates built into the plugin.</p>
 
     <p>The version you currently use is never sent. Where a version appears in a request, it is the newest published version, used to find release notes.</p>
-    <p>No other file contents, project name, file path, user name or machine identifier are sent by the plugin itself.</p>
+    <p>No other file contents, project name, file path, user name or machine identifier are sent by the plugin itself. One exception: a registry address may name an environment variable (${VAR} in .npmrc, ${env.X} in a Maven repository URL) or your home folder, which holds your user name (${user.home} in a Maven repository URL), and the address is filled in from your computer before it is asked. With Pro, that value is then part of the address the registry receives, as with npm and Maven themselves. A project's own config can do this only once you have marked the project as trusted.</p>
     <p>Clicking a link in a release-notes card opens your web browser at that address. The plugin does not load images or other remote content inside the card.</p>
   </section>
 
   <section>
     <h2>4. Credentials the plugin reads on your computer</h2>
-    <p>The plugin reads these files for every user, on your computer, to learn which registry a package belongs to. A login from them is sent only with a Pro licence, and only to the registry it belongs to.</p>
+    <p>The plugin reads these files for every user, on your computer, to learn which registry a package belongs to. A login from them is sent only with a Pro licence, and only to the registry it belongs to. For a login stored under a name, that is the address the project's config gives that name, once you have marked the project as trusted. Only trust projects whose authors you trust.</p>
     <ul>
       <li><strong>npm:</strong> ~/.npmrc, or the file named by the npm_config_userconfig variable, and the project's .npmrc. Tokens, _auth values and user and password pairs become the login for the matching registry address only. ${VAR} in .npmrc is replaced from your environment, as npm does.</li>
       <li><strong>Maven:</strong> server logins in ~/.m2/settings.xml.</li>
       <li><strong>Gradle:</strong> gradle.properties in GRADLE_USER_HOME or ~/.gradle, for repositories declared with password credentials.</li>
       <li><strong>Python:</strong> uv.toml (user and system), pip.conf or pip.ini, .netrc or _netrc (or the file named by NETRC), and the environment variables UV_INDEX_&lt;NAME&gt;_USERNAME and _PASSWORD, POETRY_HTTP_BASIC_&lt;NAME&gt;_USERNAME and _PASSWORD, PIP_INDEX_URL, PIP_EXTRA_INDEX_URL, UV_INDEX, UV_EXTRA_INDEX_URL, UV_DEFAULT_INDEX and UV_INDEX_URL. A login written inside an index address (user:password@host) is read too. The system keyring is never read.</li>
-      <li><strong>Cargo:</strong> the config and credentials files in CARGO_HOME or ~/.cargo, the .cargo config files of a project you marked as trusted, and the CARGO_REGISTRIES_&lt;NAME&gt;_TOKEN variable. A token stays with its own index.</li>
+      <li><strong>Cargo:</strong> the config and credentials files in CARGO_HOME or ~/.cargo, the .cargo config files of a project you marked as trusted, and the CARGO_REGISTRIES_&lt;NAME&gt;_TOKEN variable. A token is sent only to the index of its own registry name.</li>
       <li><strong>GitHub token:</strong> an entry in the IDE's password store whose name contains "Fresh Deps" and "GitHub token", or else the GITHUB_TOKEN variable.</li>
     </ul>
     <p>Safeguards:</p>
     <ul>
       <li>A credential is chosen again for every redirect, and is never sent after a change from https to http.</li>
-      <li>A project's own config files (.npmrc, Maven repositories, Gradle scripts, Cargo config and Poetry sources) decide where requests go only after you mark the project as trusted in the IDE.</li>
+      <li>A project's own config files (.npmrc, Maven repositories, Gradle scripts, Cargo config, uv indexes and Poetry sources) decide where requests go only after you mark the project as trusted in the IDE.</li>
       <li>Credentials and the text of these files are kept in memory only while the IDE runs. The plugin does not write your credentials to disk. The one exception is a GitHub token you type in, which is saved to the IDE's password store.</li>
     </ul>
   </section>
@@ -225,7 +225,7 @@
   <section>
     <h2>10. Children and changes</h2>
     <p>Fresh Deps is not directed at children.</p>
-    <p>We will update this page and its date. Material changes are noted in the plugin's change notes.</p>
+    <p>We will update this page, its date and its version number when the plugin's data handling changes.</p>
   </section>
 
 </main>
