@@ -104,7 +104,7 @@
             <td>Other addresses of the same public registries, only if your own config or environment variables, or the config of a project you marked as trusted, name them: registry.yarnpkg.com, pypi.python.org, repo1.maven.org, maven.google.com</td>
             <td>The same as the registry each one stands for.</td>
             <td>The same as the registry each one stands for.</td>
-            <td>None for Free users.</td>
+            <td>None for Free users. With Pro, the same as the registry each one stands for; pypi.python.org never receives a login.</td>
           </tr>
           <tr>
             <td>Private registries you configured (Pro only)</td>
@@ -139,7 +139,7 @@
     <p>Safeguards:</p>
     <ul>
       <li>A credential is chosen again for every redirect, and is never sent after a change from https to http.</li>
-      <li>A project's own config files (.npmrc, Maven repositories, Gradle scripts, Cargo config, uv indexes and Poetry sources) decide where requests go only after you mark the project as trusted in the IDE.</li>
+      <li>A project's own config files (.npmrc, Maven repositories, Gradle scripts, Cargo config, uv indexes and Poetry sources) decide where requests go only after you mark the project as trusted in the IDE. Until then the plugin reads them only to see whether they send a package to a registry that is not public, and then it does not look that package up at all.</li>
       <li>Credentials and the text of these files are kept in memory only while the IDE runs. The plugin does not write your credentials to disk. The one exception is a GitHub token you type in, which is saved to the IDE's password store.</li>
     </ul>
   </section>
@@ -202,11 +202,11 @@
     <ul>
       <li>npm (registry.npmjs.org): <a href="https://docs.npmjs.com/policies/privacy/">npm privacy policy</a></li>
       <li>PyPI (pypi.org), run by the Python Software Foundation: <a href="https://policies.python.org/pypi.org/Privacy-Notice/">PyPI privacy notice</a></li>
-      <li>crates.io, run by the Rust Foundation: <a href="https://rustfoundation.org/policy/privacy-policy/">Rust Foundation privacy policy</a></li>
+      <li>crates.io, run by the Rust project's teams and covered by the Rust Foundation's policy: <a href="https://rustfoundation.org/policy/privacy-policy/">Rust Foundation privacy policy</a></li>
       <li>Maven Central (repo.maven.apache.org), run by Sonatype: <a href="https://www.sonatype.com/privacy-policy">Sonatype privacy policy</a></li>
       <li>Google's Maven repository (dl.google.com), run by Google: <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
       <li>Gradle plugin portal (plugins.gradle.org), run by Gradle, Inc.: <a href="https://develocity.ai/legal/privacy/">Gradle privacy policy</a></li>
-      <li>registry.yarnpkg.com, the Yarn project's proxy of the npm registry, served through Cloudflare. Asked only if your own config, your environment variables, or the config of a project you marked as trusted names it.</li>
+      <li>registry.yarnpkg.com, the Yarn project's other name for the npm registry (a DNS alias), served through Cloudflare. Asked only if your own config, your environment variables, or the config of a project you marked as trusted names it.</li>
       <li>pypi.python.org, repo1.maven.org and maven.google.com are other addresses of PyPI, Maven Central and Google's Maven repository above, asked only if your own config, your environment variables, or the config of a project you marked as trusted names them.</li>
       <li>GitHub (api.github.com): <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>
     </ul>
@@ -217,7 +217,7 @@
     <ul>
       <li>To stop all network requests from the plugin, disable or uninstall it. You can also switch each kind of hint off in Settings &gt; Editor &gt; Inlay Hints and keep the Fresh Deps tool window closed.</li>
       <li>To send no token to GitHub, do not save one in the settings, and do not set the GITHUB_TOKEN variable.</li>
-      <li>Requests to private registries happen only with a Pro licence. Config files in projects you have not marked as trusted are ignored.</li>
+      <li>Requests to private registries happen only with a Pro licence. Config files in projects you have not marked as trusted never decide where a request or a login goes; they can only stop a lookup (section 4).</li>
       <li>For questions, access, deletion or objection about support email, write to <a href="mailto:rngenesisdev@gmail.com">rngenesisdev@gmail.com</a>.</li>
       <li>You can ask what we hold about you, and ask us to correct or delete it.</li>
     </ul>
