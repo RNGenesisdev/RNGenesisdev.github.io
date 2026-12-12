@@ -26,8 +26,8 @@
 <main class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 11 December 2026</p>
-  <p class="updated">Version 1.1</p>
+  <p class="updated">Last updated: 12 December 2026</p>
+  <p class="updated">Version 1.2</p>
 
   <section>
     <h2>1. Who is responsible</h2>
@@ -101,14 +101,14 @@
             <td>Your GitHub token, only if you saved one in Settings &gt; Tools &gt; Fresh Deps or set GITHUB_TOKEN. It is sent only to api.github.com, never to another host after a redirect. Without a token the request is anonymous.</td>
           </tr>
           <tr>
-            <td>Other addresses of the same public registries, only if your own config names them: registry.yarnpkg.com, pypi.python.org, repo1.maven.org, maven.google.com</td>
+            <td>Other addresses of the same public registries, only if your own config or environment variables, or the config of a project you marked as trusted, name them: registry.yarnpkg.com, pypi.python.org, repo1.maven.org, maven.google.com</td>
             <td>The same as the registry each one stands for.</td>
             <td>The same as the registry each one stands for.</td>
             <td>None for Free users.</td>
           </tr>
           <tr>
             <td>Private registries you configured (Pro only)</td>
-            <td>Any other host named in your own files, or in the config of a project you marked as trusted.</td>
+            <td>Any other host named in your own files or environment variables (such as npm_config_registry, CARGO_REGISTRIES_&lt;NAME&gt;_INDEX and the pip and uv variables in section 4), or in the config of a project you marked as trusted.</td>
             <td>The package name, and for npm and Maven release notes the newest version.</td>
             <td>The login your files hold for that registry. A login stored under a name (a Maven server id, a Gradle repository name, a uv or Poetry index name, a Cargo registry name) goes to the address the project gives that name, so a trusted project decides where it goes. Without a Pro licence these hosts are never contacted and no login is sent anywhere.</td>
           </tr>
@@ -206,6 +206,8 @@
       <li>Maven Central (repo.maven.apache.org), run by Sonatype: <a href="https://www.sonatype.com/privacy-policy">Sonatype privacy policy</a></li>
       <li>Google's Maven repository (dl.google.com), run by Google: <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
       <li>Gradle plugin portal (plugins.gradle.org), run by Gradle, Inc.: <a href="https://develocity.ai/legal/privacy/">Gradle privacy policy</a></li>
+      <li>registry.yarnpkg.com, the Yarn project's proxy of the npm registry, served through Cloudflare. Asked only if your own config, your environment variables, or the config of a project you marked as trusted names it.</li>
+      <li>pypi.python.org, repo1.maven.org and maven.google.com are other addresses of PyPI, Maven Central and Google's Maven repository above, asked only if your own config, your environment variables, or the config of a project you marked as trusted names them.</li>
       <li>GitHub (api.github.com): <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>
     </ul>
   </section>
