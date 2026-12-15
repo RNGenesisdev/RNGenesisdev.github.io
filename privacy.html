@@ -26,8 +26,8 @@
 <main class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 12 December 2026</p>
-  <p class="updated">Version 1.2</p>
+  <p class="updated">Last updated: 15 December 2026</p>
+  <p class="updated">Version 1.3</p>
 
   <section>
     <h2>1. Who is responsible</h2>
@@ -37,8 +37,9 @@
   <section>
     <h2>2. The short version</h2>
     <ul>
-      <li>RNGenesis runs no server for this plugin and receives no data from it.</li>
-      <li>There is no telemetry, analytics, crash reporting or advertising.</li>
+      <li>RNGenesis runs no server for this plugin.</li>
+      <li>If the IDE shows an error or freeze in Fresh Deps and you choose to send it, or you let the IDE send error reports to JetBrains automatically, JetBrains Marketplace shows the report to RNGenesis (section 6). Nothing else reaches RNGenesis from the plugin.</li>
+      <li>There is no telemetry, analytics or advertising.</li>
       <li>To show versions, the plugin asks package registries about the packages named in your build files. Those requests go straight from your computer to the registry.</li>
     </ul>
   </section>
@@ -122,6 +123,7 @@
 
     <p>The version you currently use is never sent. Where a version appears in a request, it is the newest published version, used to find release notes.</p>
     <p>No other file contents, project name, file path, user name or machine identifier are sent by the plugin itself. One exception: a registry address may name an environment variable (${VAR} in .npmrc, ${env.X} in a Maven repository URL) or your home folder, which holds your user name (${user.home} in a Maven repository URL), and the address is filled in from your computer before it is asked. With Pro, that value is then part of the address the registry receives, as with npm and Maven themselves. A project's own config can do this only once you have marked the project as trusted.</p>
+    <p>Error and freeze reports, if you send them or let the IDE send them automatically, go from the IDE to JetBrains (section 6).</p>
     <p>Clicking a link in a release-notes card opens your web browser at that address. The plugin does not load images or other remote content inside the card.</p>
   </section>
 
@@ -150,7 +152,7 @@
       <li><strong>Ignored version lines</strong> ("Ignore 19.x"): the registry, package name and version line, stored in the project's .idea/workspace.xml. Remove them in Settings &gt; Tools &gt; Fresh Deps.</li>
       <li><strong>GitHub token</strong>, if you enter one: stored in the IDE's password store, which is your OS keychain or the IDE's KeePass file, depending on how your IDE is set up. Remove it with the remove button on the same settings page. The settings page never shows the saved token.</li>
       <li><strong>Caches:</strong> registry answers are kept for 1 hour, failed lookups for 5 minutes, and GitHub release lists for 1 hour. They are kept in memory and cleared when the IDE closes. They are not written to disk.</li>
-      <li><strong>IDE log:</strong> when a lookup or a release-notes request fails, the plugin writes the package name, the registry address and the error into your IDE's own log file. The plugin removes logins from the addresses it logs. The error text comes from the IDE and can include the full request address. The log stays on your computer unless you send it to someone.</li>
+      <li><strong>IDE log:</strong> when a lookup, a hint update or a release-notes request fails, the plugin writes the package name, the registry address and the error into your IDE's own log file. The plugin removes logins from the addresses it logs. The error text comes from the IDE and can include the full request address. The log stays on your computer unless you send it to someone.</li>
       <li>No other settings are stored.</li>
     </ul>
   </section>
@@ -170,12 +172,17 @@
           <tr>
             <td>IP address, User-Agent and package names (with the newest version, for release notes)</td>
             <td>Fetching version numbers and release notes.</td>
-            <td>The registry operators listed in section 8, or the private registry you configured, which you already use to install those packages. RNGenesis does not receive this data.</td>
+            <td>The registry operators listed in section 8, or the private registry you configured, which you already use to install those packages. RNGenesis does not receive these requests.</td>
           </tr>
           <tr>
             <td>Registry credentials and the GitHub token</td>
             <td>Logging you in to your own registries and to GitHub.</td>
             <td>Only that registry, or api.github.com.</td>
+          </tr>
+          <tr>
+            <td>Error and freeze reports you send from the IDE, or that the IDE sends automatically if you let it (from version 1.0.2): the error and its stack trace, thread dumps, and sometimes a CPU snapshot and performance metrics, any of which can show file, project or package names; the IDE, operating system and plugin versions; and any comment you add. When a hint update fails, Fresh Deps' report names only the kind of registry, not the package or its address.</td>
+            <td>Finding and fixing faults in Fresh Deps.</td>
+            <td>JetBrains, under the <a href="https://www.jetbrains.com/legal/docs/privacy/privacy/">JetBrains Privacy Notice</a>, which also receives your IP address with each report and shows the report to RNGenesis in its Marketplace vendor account (not publicly).</td>
           </tr>
           <tr>
             <td>Support email: your address, your message and anything you attach</td>
@@ -185,8 +192,9 @@
         </tbody>
       </table>
     </div>
-    <p>RNGenesis does not sell or share personal data, and has none from the plugin to share.</p>
+    <p>RNGenesis does not sell or share personal data. The only data from the plugin that reaches RNGenesis is the error reports you send or let the IDE send automatically.</p>
     <p>Support email is deleted within 24 months of the last message.</p>
+    <p>Error reports are kept by JetBrains in Marketplace, under the JetBrains Privacy Notice; to have JetBrains' copy deleted, ask JetBrains. RNGenesis keeps a report only as long as needed to find and fix the fault it shows.</p>
   </section>
 
   <section>
@@ -216,9 +224,10 @@
     <h2>9. Your choices and how to object</h2>
     <ul>
       <li>To stop all network requests from the plugin, disable or uninstall it. You can also switch each kind of hint off in Settings &gt; Editor &gt; Inlay Hints and keep the Fresh Deps tool window closed.</li>
+      <li>To send no error reports, do not choose to report when the IDE's error dialog opens, and keep "Send error reports to JetBrains automatically" switched off.</li>
       <li>To send no token to GitHub, do not save one in the settings, and do not set the GITHUB_TOKEN variable.</li>
       <li>Requests to private registries happen only with a Pro licence. Config files in projects you have not marked as trusted never decide where a request or a login goes; they can only stop a lookup (section 4).</li>
-      <li>For questions, access, deletion or objection about support email, write to <a href="mailto:rngenesisdev@gmail.com">rngenesisdev@gmail.com</a>.</li>
+      <li>For questions, access, deletion or objection about support email or error reports, write to <a href="mailto:rngenesisdev@gmail.com">rngenesisdev@gmail.com</a>.</li>
       <li>You can ask what we hold about you, and ask us to correct or delete it.</li>
     </ul>
     <p>We answer privacy requests within 30 days.</p>
